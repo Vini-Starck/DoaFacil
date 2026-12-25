@@ -1,4 +1,3 @@
-const {onRequest} = require("firebase-functions/v2/https");
 const {onSchedule} = require("firebase-functions/v2/scheduler");
 const logger = require("firebase-functions/logger");
 const admin = require("firebase-admin");
@@ -6,12 +5,6 @@ const admin = require("firebase-admin");
 // Initialize Firebase Admin SDK
 admin.initializeApp();
 const db = admin.firestore();
-
-// HTTP function example
-exports.helloWorld = onRequest((request, response) => {
-  logger.info("Hello logs!", {structuredData: true});
-  response.send("Hello from Firebase!");
-});
 
 // Scheduled function: reverts expired donations every 5 minutes
 exports.revertExpiredDonations = onSchedule(
@@ -54,7 +47,7 @@ exports.revertExpiredDonations = onSchedule(
               .get();
           const chatBatch = db.batch();
           chatsSnap.forEach((chatSnap) => {
-            chatBatch.update(chatSnap.ref, {closed: "true"});
+            chatBatch.update(chatSnap.ref, {closed: true});
           });
           await chatBatch.commit();
           logger.info(`Closed ${chatsSnap.size} related chats.`);

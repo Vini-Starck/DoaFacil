@@ -1,10 +1,6 @@
-import { Navigate } from "react-router-dom";
-import { useAuth } from "../AuthContext"; // Supondo que há um contexto de autenticação
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../lib/AuthContext";
 
-const PrivateRoute = ({ element }) => {
-  const { currentUser } = useAuth(); // Obtém o usuário autenticado
-
-  return currentUser ? element : <Navigate to="/login" replace />;
-};
-
-export default PrivateRoute;
+export default function PrivateRoute() {
+  return useAuth().currentUser ? <Outlet /> : <Navigate to="/login" replace />;
+}
