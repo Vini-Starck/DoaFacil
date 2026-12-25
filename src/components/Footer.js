@@ -1,51 +1,19 @@
-// src/components/Footer.js
-import React from 'react';
-import { Link } from 'react-router-dom';
-import './Footer.css'; // Import the CSS file
+import { Link } from "react-router-dom";
+import logo from "../icons/logo.png";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="footer"> {/* Apply the 'footer' class */}
-      <div className="footer-title"> {/* Apply the 'footer-title' class */}
-        <Link to="/">
-
-        <p style={{
-          background: 'linear-gradient(90deg, #28a745 60%, #007bff 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          display: 'inline-block',
-          marginBottom: '4px' // reduz o espaço abaixo de "DoaFácil"
-        }}>
-          DoaFácil
-        </p>
-        </Link>
-        </div>
-
-        <p style={{ marginTop: '4px' }}>© {new Date().getFullYear()} Todos os direitos reservados.</p>
-
-        <p>
-          Desenvolvido por{' '}
-          <a 
-            href="https://starck-portifolio.web.app/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            style={{
-              background: 'linear-gradient(90deg, #28a745 60%, #007bff 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              textDecoration: 'none',
-              display: 'inline-block'
-            }}
-          >
-            Vinícius Starck
-          </a>
-        </p>
-      <div className="footer-links">
+    <footer className="site-footer">
+      <Link to="/"><img src={logo} alt="DoaFácil" width="129" height="32" loading="lazy" /></Link>
+      <nav>
         <Link to="/">Sobre</Link>
         <Link to="/support">Suporte</Link>
-      </div>
+        <Link to="/terms">Termos de Uso</Link>
+      </nav>
+      <p>
+        © {new Date().getFullYear()} Todos os direitos reservados. Desenvolvido por{" "}
+        <a href="https://starck-portifolio.web.app/" target="_blank" rel="noopener noreferrer">Vinícius Starck</a>
+      </p>
     </footer>
   );
-};
-
-export default Footer;
+}

@@ -4,39 +4,20 @@ Aplicativo web de doações colaborativas, desenvolvido em React e Firebase, per
 
 ---
 
-## 📦 Versões das Dependências
+## 🗂️ Organização do código
 
-As versões utilizadas no `package.json` (v0.1.0) foram:
-
-| Biblioteca                                 | Versão    |
-
-
-
-| react                                      | ^18.3.1   |
-
-| react-dom                                  | ^18.3.1   |
-
-| react-scripts                              | 5.0.1     |
-
-| @mui/material                              | ^6.4.7    |
-
-| @emotion/react, @emotion/styled            | ^11.14.0  |
-
-| react-router-dom                           | ^7.3.0    |
-
-| firebase                                   | ^11.4.0   |
-
-| abacatepay-nodejs-sdk                      | ^1.3.1    |
-
-| @react-google-maps/api                     | ^2.20.6   |
-
-| react-google-places-autocomplete           | ^4.1.0    |
-
-| react-icons                                | ^5.5.0    |
-
-| @testing-library/react, jest-dom, user-event, dom | ^16.2.0, ^6.6.3, ^13.5.0, ^10.4.0 |
-
-| web-vitals                                 | ^2.1.4    |
+```
+src/
+  App.js         rotas (cada tela é carregada sob demanda)
+  styles.css     visual do site: cores e medidas ficam em :root
+  lib/           regras e acesso a dados
+    api.js         todas as gravações no Firebase
+    hooks.js       consultas e estados reutilizáveis
+    donations.js   regras de doação sem Firebase, com testes
+    maps.js        Google Maps e geolocalização
+  components/    peças usadas em mais de uma tela
+  pages/         uma tela por arquivo
+```
 
 ---
 
@@ -90,10 +71,10 @@ Configurar Firebase
 
  - Habilite Storage para imagens de perfil e itens.
 
- - Copie as credenciais (API key, Auth domain, etc.) no arquivo src/config/firebase.js:
+ - Copie as credenciais (API key, Auth domain, etc.) no arquivo src/lib/firebase.js:
 
  ```bash
-// src/config/firebase.js
+// src/lib/firebase.js
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
@@ -191,17 +172,11 @@ O site ficará disponível em https://<seu-projeto>.web.app
 
 # 🔗 Tecnologias e Ferramentas
 
- - React 18.3.1
+ - React 18 (Create React App) e React Router 7
 
- - Material-UI (MUI) 6.4.7
+ - Firebase 11 (Auth, Firestore, Storage, Functions, Hosting)
 
- - Firebase (Auth, Firestore v11.4.0, Storage)
-
- - AbacatePay-SDK 1.3.1
-
- - GoogleMaps para mapas
-
- - React Router v7
+ - Google Maps
 
  # 🤝 Contribuição
 
